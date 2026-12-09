@@ -1,0 +1,373 @@
+{
+  "base": {
+    "12": {
+      "coefficients_by_both_methods": 356,
+      "component_splits": 4,
+      "expected_geng_classes": 4830
+    },
+    "9": {
+      "coefficients_by_both_methods": 28,
+      "component_splits": 1,
+      "expected_geng_classes": 123
+    }
+  },
+  "diagnostics": {
+    "additional_coefficient_examples": 2,
+    "alternating_path_splitting": {
+      "double_star_states": 3,
+      "endpoint_networks": 8,
+      "exchange_steps": {
+        "connected_prefix": 8,
+        "direct": 9,
+        "single_path": 450,
+        "whole_component": 2
+      },
+      "random_states": 450
+    },
+    "bicliques": {
+      "3": {
+        "assignments": 210,
+        "infeasible": 4
+      },
+      "4": {
+        "assignments": 2485,
+        "infeasible": 0
+      }
+    },
+    "boundary_coefficients": {
+      "quartic": [
+        6,
+        -4,
+        -3
+      ],
+      "subcubic": 2,
+      "three_missing_independent_edges_infeasible": true
+    },
+    "buffered_transfers": {
+      "free centre": 324,
+      "mixed swap": 312,
+      "one vertex": 336,
+      "solo pair": 336
+    },
+    "charge": {
+      "high_charge": {
+        "(False, True)": 994,
+        "(True, False)": 378
+      },
+      "solo_cases": 100
+    },
+    "claw_free": {
+      "assignments": 24,
+      "diamond_chain_hosts": 8
+    },
+    "clique_reserve_cuts": [
+      {
+        "feasible": false,
+        "full": 0,
+        "k": 3,
+        "reserves": 103
+      },
+      {
+        "feasible": false,
+        "full": 1,
+        "k": 3,
+        "reserves": 2819
+      },
+      {
+        "feasible": true,
+        "full": 1,
+        "k": 3,
+        "reserves": 46
+      },
+      {
+        "feasible": false,
+        "full": 0,
+        "k": 4,
+        "reserves": 130
+      },
+      {
+        "feasible": true,
+        "full": 0,
+        "k": 4,
+        "reserves": 486
+      },
+      {
+        "feasible": false,
+        "full": 1,
+        "k": 4,
+        "reserves": 112
+      },
+      {
+        "feasible": true,
+        "full": 1,
+        "k": 4,
+        "reserves": 351
+      },
+      {
+        "feasible": false,
+        "full": 2,
+        "k": 4,
+        "reserves": 128
+      },
+      {
+        "feasible": true,
+        "full": 2,
+        "k": 4,
+        "reserves": 369
+      }
+    ],
+    "concentration": {
+      "assignments": 240,
+      "tripartite_obstructions": 1
+    },
+    "density": {
+      "equality_assignments": 21,
+      "equality_graphs": 7,
+      "fixed_exterior_lifts": 132
+    },
+    "diamond": {
+      "edge": 432,
+      "four": 34236,
+      "proxy": 1332
+    },
+    "frozen_obstruction": {
+      "distance": 4,
+      "order": 12,
+      "three_vertex_subsets_exhausted": 220
+    },
+    "fully_subdivided_cubic_hosts": {
+      "assignments": 33,
+      "fully_subdivided_cubic_hosts": 11
+    },
+    "incident_path_families": {
+      "one star": 5868,
+      "two stars": 6
+    },
+    "majority_path_rerooting": {
+      "intersections": 4,
+      "minimum_feasible_cap": 16
+    },
+    "marked_biclique": 12100,
+    "near_full_transfer": {
+      "original_flexible_ends": 4,
+      "paths": 5
+    },
+    "one_hole_domination": {
+      "biclique_partial_colorings": 360,
+      "blocked_stars": 2,
+      "exceptional_cliques": 2
+    },
+    "perfect_matching": {
+      "matching_subdivisions": 42
+    },
+    "planted_star_orders": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "planted_stars": [
+      {
+        "bipartite_construction": false,
+        "exact_inverse": false,
+        "first_steps": 1,
+        "frozen_vertices": 9,
+        "order": 12,
+        "original_single_repairs": 3,
+        "original_star_pairs": 3,
+        "repair_distance": 2
+      },
+      {
+        "bipartite_construction": false,
+        "exact_inverse": true,
+        "first_steps": 10,
+        "frozen_vertices": 13,
+        "order": 15,
+        "original_single_repairs": 4,
+        "original_star_pairs": 1,
+        "repair_distance": 2
+      },
+      {
+        "bipartite_construction": false,
+        "exact_inverse": true,
+        "first_steps": 10,
+        "frozen_vertices": 16,
+        "order": 18,
+        "original_single_repairs": 5,
+        "original_star_pairs": 1,
+        "repair_distance": 2
+      },
+      {
+        "bipartite_construction": false,
+        "exact_inverse": true,
+        "first_steps": 10,
+        "frozen_vertices": 19,
+        "order": 21,
+        "original_single_repairs": 5,
+        "original_star_pairs": 1,
+        "repair_distance": 2
+      },
+      {
+        "bipartite_construction": false,
+        "exact_inverse": true,
+        "first_steps": 9,
+        "frozen_vertices": 22,
+        "order": 24,
+        "original_single_repairs": 6,
+        "original_star_pairs": 1,
+        "repair_distance": 2
+      },
+      {
+        "bipartite_construction": false,
+        "exact_inverse": true,
+        "first_steps": 9,
+        "frozen_vertices": 28,
+        "order": 30,
+        "original_single_repairs": 5,
+        "original_star_pairs": 0,
+        "repair_distance": 3
+      },
+      {
+        "bipartite_construction": true,
+        "frozen_vertices": 9,
+        "order": 12
+      },
+      {
+        "bipartite_construction": true,
+        "frozen_vertices": 13,
+        "order": 15
+      },
+      {
+        "bipartite_construction": true,
+        "frozen_vertices": 17,
+        "order": 18
+      },
+      {
+        "bipartite_construction": true,
+        "frozen_vertices": 20,
+        "order": 21
+      },
+      {
+        "bipartite_construction": true,
+        "frozen_vertices": 22,
+        "order": 24
+      },
+      {
+        "bipartite_construction": true,
+        "frozen_vertices": 28,
+        "order": 30
+      }
+    ],
+    "regular_families": {
+      "cubic_hosts": 5,
+      "quartic_cyclic_choices": 12
+    },
+    "reserved_stars": {
+      "flexible_contacts": 96,
+      "none_full_pair": 314,
+      "one_full_pair": 9072,
+      "one_full_triple": 644,
+      "source_contacts": 398
+    },
+    "short_exchanges": {
+      "frozen_examples": 3,
+      "rerooted_order": 9
+    },
+    "single_path_endpoints": {
+      "fixed_states": 3,
+      "frozen_cuts": 7,
+      "good_paths": [
+        {
+          "count": 872,
+          "endpoint_type": "0",
+          "k": 3
+        },
+        {
+          "count": 7617,
+          "endpoint_type": "1",
+          "k": 3
+        },
+        {
+          "count": 2362,
+          "endpoint_type": "2",
+          "k": 3
+        },
+        {
+          "count": 327,
+          "endpoint_type": "same-end",
+          "k": 3
+        },
+        {
+          "count": 5,
+          "endpoint_type": "to-full",
+          "k": 3
+        },
+        {
+          "count": 1365,
+          "endpoint_type": "0",
+          "k": 4
+        },
+        {
+          "count": 12821,
+          "endpoint_type": "1",
+          "k": 4
+        },
+        {
+          "count": 2263,
+          "endpoint_type": "2",
+          "k": 4
+        },
+        {
+          "count": 303,
+          "endpoint_type": "same-end",
+          "k": 4
+        },
+        {
+          "count": 1665,
+          "endpoint_type": "0",
+          "k": 5
+        },
+        {
+          "count": 18934,
+          "endpoint_type": "1",
+          "k": 5
+        },
+        {
+          "count": 2448,
+          "endpoint_type": "2",
+          "k": 5
+        },
+        {
+          "count": 254,
+          "endpoint_type": "same-end",
+          "k": 5
+        },
+        {
+          "count": 1,
+          "endpoint_type": "to-full",
+          "k": 5
+        }
+      ],
+      "random_states": 3898
+    },
+    "triangle": {
+      "boundaries": 21600,
+      "hall_failures": 27
+    }
+  }
+}

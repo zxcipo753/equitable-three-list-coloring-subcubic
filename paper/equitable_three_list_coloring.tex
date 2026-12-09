@@ -1,0 +1,1307 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,top=0.94in,bottom=0.95in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz,needspace,float,etoolbox}
+\usepackage[colorlinks=true,linkcolor=linktone,citecolor=linktone,urlcolor=linktone]{hyperref}
+\definecolor{linktone}{RGB}{29,71,85}
+\definecolor{inkblue}{RGB}{38,83,107}
+\definecolor{ochre}{RGB}{151,91,34}
+\hypersetup{pdftitle={Equitable three-list coloring of subcubic graphs},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Equitable list coloring},
+ pdfkeywords={equitable choosability, subcubic graphs, alternating paths, graph polynomial},
+ bookmarksnumbered=true}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem*{biclique}{Proposition 1}
+\newtheorem*{seed}{One-hole lemma}
+\newtheorem*{baselemma}{Finite base}
+\newtheorem*{splitthm}{Theorem D}
+\newtheorem*{reserve}{Theorem 5}
+\newtheorem*{clawthm}{Theorem A}
+\newtheorem*{densitythm}{Theorem B}
+\newtheorem*{matchingprop}{Proposition C}
+\newtheorem*{boundary}{Boundary corollary}
+\newcommand{\mad}{\operatorname{mad}}
+\newcommand{\capn}{\lceil n/k\rceil}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\E}{\mathcal E}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\setcounter{secnumdepth}{2}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\makeatletter
+\patchcmd{\@maketitle}{\vskip 2em}{\vskip .35em}{}{}
+\def\ps@paper{\def\@oddhead{\small\itshape Equitable three-list coloring of subcubic graphs\hfil\upshape\thepage}
+\let\@evenhead\@oddhead\def\@oddfoot{}\def\@evenfoot{}}
+\makeatother
+\pagestyle{paper}
+\title{\bfseries Equitable three-list coloring\\of subcubic graphs}
+\author{\begin{tabular}{c}
+Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}}\\[-1pt]
+{\footnotesize\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}}
+\end{tabular}
+\qquad
+\begin{tabular}{c}
+Peiwei Wu\\[-1pt]
+{\footnotesize\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}}
+\end{tabular}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every finite simple graph of maximum degree at most three with
+no $K_4$ or $K_{3,3}$ component is equitably $3$-choosable. Thus arbitrary
+three-element lists admit a proper coloring using each color at most
+$\lceil |V(G)|/3\rceil$ times, including when the graph is disconnected.
+This gives the degree-three case of the conjecture of Kostochka, Pelsmajer and
+West. The proof splits two-color paths at vertices that can leave both colors.
+Counting the resulting ends makes it possible to reserve stars and switch
+several paths that share an original vertex. The induction uses integer
+coefficient certificates at orders nine and twelve. We also give proofs
+independent of this census for claw-free subcubic graphs and for subcubic
+graphs of maximum average degree at most $5/2$.
+\par\smallskip\noindent\textit{2020 Mathematics Subject Classification.} 05C15.
+\end{abstract}
+
+\section{The list problem}
+A $k$-list assignment $L$ gives each vertex $v$ a set $L(v)$ of $k$
+distinct colors. An equitable $L$-coloring of a graph of order $n$ is a
+proper choice $c(v)\in L(v)$ for which every color occurs at most
+$m=\capn$ times. A graph is \emph{equitably $k$-choosable} if every such
+assignment admits an equitable coloring. The palette $U=\bigcup_v L(v)$
+can grow with the graph. All graphs in the statements are finite and simple.
+The empty graph has its empty coloring.
+
+For ordinary coloring, Chen, Lih and Wu proved the equitable
+maximum-degree conjecture at degree three \cite{clw}. In 2003, Kostochka,
+Pelsmajer and West proposed the corresponding list conjecture for a
+connected graph of maximum degree $k\ge3$, with the complete graph and,
+for odd $k$, the balanced complete bipartite graph as exceptions
+\cite[Conjecture~1.2]{kpw}. Their Theorem~1.1 gives the list result for
+$n\le2k$. For graphs of maximum degree three, Pelsmajer \cite{pelsmajer}
+and, independently, Wang and Lih \cite{wl} proved equitable choosability from four-element lists.
+At three lists the result is known for series--parallel graphs
+\cite{zw}, for prisms \cite{hjo}, and under density hypotheses
+\cite{dz,kkx}. For example, the three-list theorem in \cite{kkx} allows
+higher degrees, but requires minimum degree at least two and
+$|E(G[X])|\le 7|X|/6+1/3$ for every $X$. A cubic graph already exceeds
+this bound on its full vertex set.
+
+\begin{mainthm}
+Every graph $G$ with $\Delta(G)\le3$ and no component isomorphic to $K_4$
+or $K_{3,3}$ is equitably $3$-choosable.
+\end{mainthm}
+
+Both exceptions are necessary as connected examples. A constant three-list
+fails on $K_4$. At cap two on $K_{3,3}$, each shore needs two colors and
+the two shores need disjoint sets of colors.
+
+\Needspace{4\baselineskip}
+In the ordinary problem, one can match the larger color classes of each new component to the
+smallest current classes by permuting three names. Under lists, a
+permutation can remove a vertex's assigned color from its list. We work
+with the loads in the entire graph, retaining the lists of individual
+vertices at every exchange.
+
+The first reduction produces a proper coloring with one occurrence over
+capacity. An alternating path can often remove this occurrence. The
+difficulty comes when the only available destinations for its ends belong
+to a second color that has little room. A star centered at a third color can
+make room, but switching a path found after that move can put every
+vertex back where it started. We count paths in the original coloring and
+reserve their ends before using the star. Sections~\ref{sec:full}
+and~\ref{sec:near} give the two cases according to the load of the second
+color. Section~\ref{sec:structural} gives three independent structural
+arguments. The cuts in Section~\ref{sec:reserve} treat recoloring with
+a fixed exterior for arbitrary list size.
+
+\section{Loads and a missing vertex}\label{sec:loads}
+Write $V_a=c^{-1}(a)$ and $p_a=|V_a|$. A color may have load zero.
+The following observation describes precisely how the odd biclique fails.
+
+\begin{biclique}[balanced bicliques]
+For even $k\ge2$, every $k$-list assignment on $K_{k,k}$ has a coloring
+at cap two. For odd $k\ge3$, the assignments failing at cap two are exactly
+the constant assignments.
+\end{biclique}
+\begin{proof}
+For even $k$ partition each shore into pairs. With $j$ pairs left, keep
+lists of size at least $j$. Whenever a pair shares a color, use it on both,
+remove the pair, and erase its color everywhere else. If all remaining
+pairs have disjoint lists, every set of at most $j$ vertices passes
+Hall's condition, and every larger set contains a whole pair with at least
+$2j$ colors between its lists. Distinct representatives finish the coloring.
+
+For odd $k$, a nonconstant assignment has two vertices on opposite shores
+with different lists, by connectedness. Leave these two single and pair
+the others within shores. With $j-1$ pairs left, the lists have size at
+least $j$ and the union of the singles' lists has size at least $j+1$.
+Each removal above preserves these bounds with $j$ decreased by one. When
+no pair shares a color, a set of more than $j$ vertices either contains a
+whole pair or has size $j+1$ and contains both singles. Hall's condition
+again holds. A constant assignment at cap two would use every color twice
+on a single shore, which would partition an odd shore into pairs.
+\end{proof}
+
+Let $k\ge3$ and $\Delta(G)\le k$. A component is a \emph{Gallai tree} if
+each of its blocks is a clique or an odd cycle. We use the degree-choosability theorem of Borodin and of Erd\H{o}s,
+Rubin and Taylor, and the domination theorem of Bernshteyn and Conley,
+in the forms stated in \cite[Theorems~1.13 and~1.14]{bc}. A connected graph with a block
+of neither type is colorable from lists of at least its vertex degrees.
+Moreover a proper partial coloring from such lists can be replaced by a
+proper coloring whose color loads dominate its partial loads
+coordinatewise.
+
+\begin{seed}
+In a graph of maximum degree at most $k$ with no $K_{k+1}$ component,
+a proper $k$-list coloring with one vertex missing can be completed after
+recoloring its component, adding precisely one occurrence to the histogram.
+\end{seed}
+\begin{proof}
+If the component has a vertex of degree below $k$, take a path from the
+hole to such a vertex. At a hole either a listed color is missing from
+its neighborhood, allowing insertion, or the $k$ listed colors occur on
+distinct neighbors. In the second case move the color of the next vertex
+on the path into the hole, preserving properness and every load. The path
+ends at a vertex where insertion is possible.
+
+A $k$-regular component in this class cannot be a Gallai tree. A single
+block of the permitted types could only be $K_{k+1}$. In a component with
+several blocks, a noncut vertex of a leaf block would have degree below
+$k$ unless the block were $K_{k+1}$, whose cut vertex would then have
+degree greater than $k$. Apply the domination theorem in the component of
+the hole. The sum of the load increments is one.
+\end{proof}
+
+If $p_R=m+r$ with $r\ge1$, put $\mathcal B=\{a\ne R:p_a\ge m\}$ and
+$b=|\mathcal B|$. Counting vertices gives
+\begin{equation}\label{eq:mass}
+ \sum_{a:p_a<m}p_a=n-(b+1)m-r-\sum_{a\in\mathcal B}(p_a-m),
+ \qquad b\le k-2.
+\end{equation}
+Indeed $(b+1)m+r\le n\le km$. This bounds the number of full competitors
+independently of the size of $U$. Call a coloring \emph{one-excess} if
+$p_R=m+1$ and all other loads are at most $m$. In the subcubic class of
+the Main Theorem, which we call \emph{admissible}, either forbidden
+subgraph is already a component. Hence vertex deletion preserves
+admissibility. In a smallest counterexample we can color $G-v$ equitably
+and apply the one-hole lemma. The resulting coloring is one-excess, and
+\eqref{eq:mass} gives $b\in\{0,1\}$. Whenever we minimize
+$\E(c)=\sum_a p_a^2$, the minimum is over \emph{all} one-excess colorings
+for the fixed bad lists, allowing the overfull color to change.
+
+\section{The finite base and reductions at the boundary}\label{sec:reductions}
+A partition into $m$ blocks is enough if we can give the vertices of
+every block distinct colors. Complete the blocks to cliques in a graph
+$H$ on vertices $0,\ldots,n-1$, and orient each factor from the smaller
+index to the larger in the graph polynomial
+\[
+             P_H(x)=\prod_{ij\in E(H),\,i<j}(x_j-x_i).
+\]
+If $d_i<|L(i)|$ are nonnegative integers of sum $|E(H)|$, a nonzero
+coefficient $[x^d]P_H$ suffices by the Combinatorial Nullstellensatz
+\cite{alon}. We record the precise evaluation used below. For any sets
+$S_i$ of $d_i+1$ distinct rational numbers,
+\begin{equation}\label{eq:grid}
+ [x^d]P_H=\sum_{t\in\prod_i S_i}
+       \frac{P_H(t)}{\displaystyle\prod_i\prod_{a\in S_i\setminus\{t_i\}}(t_i-a)} .
+\end{equation}
+Univariate Lagrange interpolation makes the sum on a power of degree
+below $d_i$ zero and on the power of degree $d_i$ one. Every other
+monomial of the specified total degree falls below $d_i$ somewhere.
+This proves the identity. Encode the actual colors by distinct rationals
+and take $S_i$ from the actual lists. A nonzero summand supplies a proper
+coloring of $H$. Each color occurs at most once per block.
+
+\begin{baselemma}
+Every admissible graph of order at most twelve is equitably $3$-choosable.
+\end{baselemma}
+\begin{proof}
+Theorem~1.1 of \cite{kpw} covers orders through six. For each of $n=9,12$
+add admissible edges until no more can be added. If the deficient
+vertices form a clique of size $s$, their total degree deficit from
+three is at most $s(4-s)\le4$. Otherwise two nonadjacent deficient
+vertices must close a forbidden component when joined. Their original
+component was $K_4-e$ or $K_{3,3}-e$, of deficit two. A deficient
+vertex outside it could be joined to a port by a bridge, preserving
+admissibility. Thus the edge ranges in Table~\ref{tab:base} suffice.
+
+
+
+
+A split records a proper component of order divisible by three. Its cap
+and the cap of the remaining graph add to $n/3$. Both parts have smaller
+order divisible by three, already covered in increasing order. Each
+remaining record gives a partition into triples and a nonzero coefficient
+with $0\le d_i\le2$. The archive and the verification of the enumeration
+are described in Section~\ref{sec:verification}. Finally, appending isolated
+vertices up to the next multiple of three preserves the cap. Restriction
+therefore gives orders seven and eight, then ten and eleven.
+\end{proof}
+
+\begin{table}[H]
+\centering\small
+\caption{All unlabeled graphs in the indicated edge ranges with $\Delta\le3$,
+including disconnected graphs. The last two columns partition the maximal
+admissible graphs.}\label{tab:base}
+\begin{tabular}{rrrrrr}\toprule
+$n$ & Edges & Generated & Maximal admissible & Splits & Coefficients\\\midrule
+9 & 12--13 & 123 & 29 & 1 & 28\\
+12 & 16--18 & 4,830 & 360 & 4 & 356\\\bottomrule
+\end{tabular}
+\end{table}
+
+For the next three lemmas it suffices to take a smallest counterexample.
+A triple ordered as $v_1,v_2,v_3$ with at most $2,1,0$ exterior
+neighbors, respectively, can always be restored after deletion. In this
+order avoid exterior colors and all earlier colors of the triple. This
+uses three distinct names at a cost of one per name. In particular a
+triangle with a degree-two vertex is reducible.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[two ports]\label{lem:ports}
+An embedded $K_{3,3}-e$ in an admissible graph can be restored from every
+proper coloring of its exterior, using each color at most twice on the piece.
+\end{lemma}
+\begin{proof}
+Use shores $0,1,2$ and $3,4,5$ with $03$ missing. Only $0,3$ may have
+external neighbors, so their residual lists have size at least two.
+Add $01,35$. Then $014$ and $235$ are triangles. For $d=(1,2,2,1,2,2)$
+the coefficient is $2$. In \eqref{eq:grid} take $S_i=\{0,\ldots,d_i\}$.
+Permute $0,1,2$ on the two triangles, discarding assignments with equal
+ends on a remaining edge or a 2 at a port. The four surviving summands
+are $2,2,-1,-1$. Formula~\eqref{eq:grid} now applies to the residual
+lists. Deleting six vertices lowers the cap by exactly two.
+\end{proof}
+
+
+\Needspace{6\baselineskip}
+\begin{lemma}[diamonds]\label{lem:diamond}
+A smallest counterexample contains no diamond $K_4-e$. The same reduction
+holds within the hereditary class of claw-free subcubic graphs without a
+$K_4$ component.
+\end{lemma}
+\begin{proof}
+Write $a,b$ for the adjacent centers and $x,y$ for the tips
+(Figure~\ref{fig:boundary}). Each tip has at most one exterior neighbor.
+A four-color extension suffices, since
+$\lceil(n-4)/3\rceil+1\le\lceil n/3\rceil$.
+If $L(a)\ne L(b)$, color the tips distinctly from their residual lists,
+each of size at least two. Failure to give the centers distinct colors
+avoiding both tip colors would make both residual center lists the same
+singleton. Both original lists would then consist of that singleton and
+the two tip colors.
+
+Suppose $L(a)=L(b)=S$ and write $X=L(x),Y=L(y)$. If a tip has an
+available color outside $S$, give it that color, choose a different color
+at the other tip, and use two remaining colors of $S$ at the centers.
+In particular we may assume that each tip lists at most one color outside
+$S$. Put
+\[
+              P=((X\cup Y)\setminus S)\ \cup\ (X\cap Y\cap S).
+\]
+If $|P|\ge3$, replace the diamond by a vertex joined to its distinct
+exterior neighbors and give it any three colors of $P$. This replacement
+has degree at most two and cannot create either forbidden regular
+component. Its order is $n-3$. If its color $t$ is outside $S$, at
+least one tip can use $t$, and the four-color extension applies. If
+$t\in S$, give $t$ to both tips and split $S\setminus\{t\}$ between the
+centers. On deleting the replacement's occurrence of $t$, either
+extension increases each load by at most one.
+
+If $|P|<3$, a tip equal to $S$ is impossible, since its intersection with
+the other tip inside $S$, together with that tip's outside colors, has
+size three. Two different outside colors would also give $|P|\ge3$.
+Hence for some $i\ne j$ in $S$ and $p\notin S$,
+\[
+       X=(S\setminus\{i\})\cup\{p\},\qquad
+       Y=(S\setminus\{j\})\cup\{p\}.
+\]
+Here four distinct colors suffice unless both exterior neighbors exist
+and use $p$. If they are distinct, delete the diamond and join them,
+retaining an existing edge only once. Then one tip can use $p$. If the new
+edge completes $K_{3,3}$, Lemma~\ref{lem:ports} applies to the original
+piece on those six vertices. If it completes $K_4$, its ends were the tips
+of a second diamond. The two diamonds form an eight-vertex component.
+If the second one's four lists differ anywhere, their union has size at
+least four and Hall gives four distinct representatives. This makes $p$
+available at one tip of the first diamond. Delete the component and use
+at most two occurrences of any color to restore it. If the four lists on
+the second diamond all agree, the replacement-vertex argument applies to
+that diamond.
+
+Finally suppose the two tips have the same neighbor $v$. If $v$ has a
+third neighbor $w$, delete the diamond together with $v,w$. Insert $w$
+against at most two exterior neighbors, and give $v$ a color different
+from $p$ and $c(w)$. Starting at cap $m-2$, we are now at most at $m-1$
+everywhere, so the four-color extension fits. If $v$ has no such neighbor,
+the five vertices form a component. Delete them and one other vertex,
+if present. Restore the extra vertex by the one-hole lemma, adding a
+single occurrence $t$. Give $v$ a color avoiding $p,t$ and finish as
+before. Order five alone is covered by \cite[Theorem~1.1]{kpw}.
+
+Vertex deletions preserve claw-freeness. At a distinct exterior neighbor
+of degree three, the two neighbors other than its tip must be adjacent, since the tip is adjacent to neither of them. Thus replacing the tip by a
+neighbor on a shortcut or by the replacement vertex preserves
+claw-freeness there. A common exterior neighbor loses degree, and the
+replacement vertex has degree at most two. This proves both assertions.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ vertex/.style={circle,draw=inkblue,fill=white,inner sep=0pt,minimum size=5.8mm,font=\small},
+ edge/.style={draw=inkblue,line width=.75pt},lab/.style={font=\small}]
+ \begin{scope}
+  \node[vertex] (a) at (0,1.02) {$a$};
+  \node[vertex] (b) at (0,-.62) {$b$};
+  \node[vertex] (x) at (-1.07,.2) {$x$};
+  \node[vertex] (y) at (1.07,.2) {$y$};
+  \draw[edge] (a)--(b) (a)--(x)--(b)--(y)--(a);
+  \draw[edge,dashed] (x)--(-1.94,.2) (y)--(1.94,.2);
+  \node[lab,above] at (0,1.42) {Diamond with two ports};
+  \node[lab,below] at (0,-1.00) {Only $x$ and $y$ see the exterior.};
+ \end{scope}
+ \begin{scope}[xshift=6.4cm]
+  \node[vertex] (u) at (0,.96) {$u$};
+  \node[vertex] (v) at (-.93,-.55) {$v$};
+  \node[vertex] (w) at (.93,-.55) {$w$};
+  \draw[edge] (u)--(v)--(w)--(u);
+  \node[lab,right] at (.34,.98) {$\{0,1,\mathbf{2}\}$};
+  \node[lab,left] at (-1.18,-.55) {$\{0,1,\mathbf{3}\}$};
+  \node[lab,right] at (1.18,-.55) {$\{0,1,\mathbf{4}\}$};
+  \node[lab,above] at (.04,1.42) {Triangle with a common pair};
+  \node[lab,below] at (.02,-1.00) {Exterior colors in bold leave $\{0,1\}$ at all three.};
+ \end{scope}
+\end{tikzpicture}
+\caption{Two fixed-exterior reductions. Dashed edges lead out of the diamond.
+Distinct exterior colors can still prevent a rainbow extension on a triangle.}
+\label{fig:boundary}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[surviving triangles]\label{lem:triangle}
+On each triangle of a smallest counterexample the vertices have degree
+three and distinct exterior neighbors. Their three lists are pairwise
+different and have exactly two colors in common.
+\end{lemma}
+\begin{proof}
+The greedy triple excludes a deficient vertex. Coincident exterior
+neighbors would give a diamond or $K_4$. Delete the triangle and color the
+exterior at cap $m-1$. Its residual lists have size at least two. Hall's
+condition fails precisely when all three residual lists are the same pair.
+In particular a common pair is necessary. If two original lists agree,
+failure requires their exterior neighbors to have the same color. Join
+those two neighbors in the smaller graph. An added edge creating a
+forbidden component would exhibit a diamond or $K_{3,3}-e$ in the
+original graph, already excluded. In an equitable coloring of the
+smaller graph the two exterior colors differ, giving the extension.
+Three distinct triples sharing a pair have intersection exactly that pair.
+\end{proof}
+
+\section{Splitting alternating paths}\label{sec:splitting}
+At maximum degree $k$, a single vertex of color $R$ whose alternatives
+are all blocked has little room for repeated neighbor colors. On the
+other side of an $R,C$ exchange, a vertex may have many $R$-neighbors
+precisely because it can leave for a third color. Splitting such a vertex
+reveals paths. Remembering its identity after the split allows several
+paths to use the same vacancy.
+
+A twelve-vertex coloring illustrates the obstruction to shorter repairs.
+Number the vertices from $0$ through $11$. Give $0,\ldots,4$ color $0$
+and respective neighbor sets $\{5,6,7\}$, $\{7,8,11\}$, $\{8,9,10\}$,
+$\{6,10\}$ and $\{5,9\}$. On the other seven
+vertices add the four edges $\{5,9\},\{6,10\},\{7,11\},\{8,11\}$. The
+color vector and lists are given below, writing $ijk$ for $\{i,j,k\}$.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ v&0&1&2&3&4&5&6&7&8&9&10&11\\ \hline
+ c(v)&0&0&0&0&0&1&1&2&2&3&3&4\\
+ L(v)&012&024&023&013&013&013&013&024&024&013&013&024
+\end{array}
+\]
+Every vertex sees both its listed alternatives. Even changing three
+vertices together cannot reach cap four. For each of the $\binom{12}{3}$
+triples, trying its list choices with its complement fixed gives zero
+capped extensions. Changing vertices $0,7,8,11$ to $2,4,4,2$,
+respectively, does attain the cap. This example, whose short enumeration
+is included in the verifier, motivates an exchange along a path of
+unrestricted length.
+
+
+\begin{splitthm}[alternating-path splitting]
+Let $k\ge3$, $\Delta(G)\le k$, and $m=\capn$. Suppose a proper
+$k$-list coloring has $p_R=m+r$ for some $r\ge1$, and
+$p_a\le m-r-1$ for all $a\ne R$. Then $G$ has an equitable $L$-coloring.
+\end{splitthm}
+\begin{proof}
+Induct on $r$. Moving an $R$-vertex directly to a free listed alternative
+suffices. When $r>1$ the new coloring satisfies the hypothesis at $r-1$,
+and when $r=1$ it is equitable. Hence suppose every $R$-vertex sees all
+its $k-1$ listed alternatives. The following count uses only this last
+assumption.
+
+For each target $C\ne R$ form the graph of all edges between $V_R$ and
+$V_C$. A $C$-vertex is \emph{flexible} if it has a listed color outside
+$\{R,C\}$ absent from its neighborhood. Replace it by one leaf per
+incident $R$-edge and discard isolated vertices. An $R$-vertex has at
+most two neighbors of a listed color and at most one of an unlisted
+color. At an unsplit $C$-vertex three $R$-neighbors would leave at most
+$k-3$ others to block at least $k-2$ alternatives outside $\{R,C\}$.
+With two $R$-neighbors, it must list $R$, since otherwise it would have
+$k-1$ alternatives to block there. Thus the split graphs consist of
+paths and cycles, and each internal vertex lists the opposite color.
+
+Mark a path endpoint good if it is a split leaf, or an $R$-endpoint
+listing $C$. All remaining endpoints are bad. A \emph{good path} has
+two good endpoints. Across all targets let $g$ be the number of good
+paths, $f$ the number of distinct original flexible vertices incident
+with an $R$-edge, and $z_0$ the number of vertices outside $V_R$ with no
+$R$-neighbor. Then
+\begin{equation}\label{eq:surplus}
+                  g-f\ \ge\ kp_R-n+z_0 .
+\end{equation}
+To count good endpoints minus bad ones, an $R$-vertex $y$ contributes
+$2(k-1)-\deg(y)$. A listed color with one blocker contributes $1$, one
+with two contributes zero, and an unlisted neighbor contributes $-1$.
+At an unsplit outside vertex of $R$-degree $d=0,1,2$ the contributions
+are $0,-1,0$. These are at least $d-2$, with two to spare at $d=0$.
+At a flexible vertex with $d>0$ the contribution is $d$, again two to
+spare. The sums of the $R$-degrees on the two shores cancel, leaving at
+least $2(kp_R-n+f+z_0)$. The signed total is twice the number of
+good--good paths minus twice the number of bad--bad paths. This proves
+\eqref{eq:surplus}.
+
+Take $d$ distinct good paths of a \emph{single} target $C$ and let $j$ be
+the number of distinct original flexible sites used by their ends. Vacate
+each of the $j$ sites to a free listed color outside $\{R,C\}$, once.
+On each remaining path segment switch $R$ and $C$, including any
+unsplit good $R$-endpoints. Each segment starts and ends with $R$ and
+may have just one vertex. The segments are disjoint, and every
+opposite-color edge from a switched vertex runs to its own segment or a
+vacated site. All vacated vertices were in the independent set $V_C$.
+Their new colors are distinct from the two colors introduced on the
+segments. This proves properness and list membership even when several
+ends are copies of one vertex. The load changes are
+\begin{equation}\label{eq:exchange}
+       \Delta p_R=-d,\qquad \Delta p_C=d-j,\qquad
+       \text{$j$ occurrences added at the chosen destinations.}
+\end{equation}
+
+A single path with at most one original flexible site adds at most one to
+each other load, so induction finishes. Otherwise every good path has
+two distinct flexible sites. Make a multigraph on the $f$ sites with one
+edge for each good path. Since $kp_R>n$, \eqref{eq:surplus} gives a
+component with $e>v$ edges on $v$ vertices. Its paths have the same
+target. If $e\ge r$, take $r$ edges spanning a connected subgraph. They
+use at most $r+1$ sites, and \eqref{eq:exchange} caps every load. If
+$e<r$, take the entire component. Then $d=e>v=j$, so each other load
+gains at most $d$, and the hypothesis holds with excess $r-d$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[transfer to a nearly full color]\label{lem:transfer}
+Suppose a subcubic one-excess coloring with $b=0$ has a unique color $F$
+of load $m-1$ and all colors outside $\{R,F\}$ have load at most $m-2$.
+If no equitable coloring exists, there is a third color $C$ of load at
+least $\lceil m/2\rceil$. In fact every connected subgraph with $v+1$
+edges on $v$ sites in a component with more edges than sites of the
+flexible-site multigraph satisfies $p_C+v\ge m$, for its target $C$.
+\end{lemma}
+\begin{proof}
+A direct move from $R$ or a good path whose destinations fit would finish.
+Hence each good path uses two distinct flexible sites, both of which
+can go only to $F$ outside $\{R,C\}$. Otherwise their joint choices
+fit, since all other destinations have two vacancies. In particular
+$C\ne F$. Inequality~\eqref{eq:surplus} gives a component with more
+edges than vertices. A spanning tree and two additional edges provide
+one of the indicated subgraphs. Take any such subgraph and apply
+\eqref{eq:exchange} to its $v+1$ paths. The three loads become
+\[
+                   (p'_R,p'_F,p'_C)=(m-v,\ m-1+v,\ p_C+1).
+\]
+Here $v\ge2$ and $v\le p_C$. Originally all colors outside $\{R,F\}$
+had total load $n-2m\le m$. Thus each unchanged color has load at most
+$m-v$. If $p_C+v\le m-1$, the new load at $C$ is also at most $m-v$.
+Theorem~D with source $F$ and excess $v-1$ would finish. Consequently
+$m\le p_C+v\le 2p_C$.
+\end{proof}
+
+
+\section{A second color at capacity}\label{sec:full}
+Fix a smallest counterexample and lists witnessing failure. The finite
+base gives $m\ge5$. Choose a one-excess coloring minimizing $\E$ as in
+Section~\ref{sec:loads}. For an ordinary equitable partition into three
+independent sets, apply Chen--Lih--Wu to connected components of
+maximum degree three \cite{clw}, and the ordinary Hajnal--Szemer\'edi
+theorem on the others \cite[Theorem~1.1]{bc}. Assign the larger classes
+of each component to the currently smallest classes. Starting from equal
+sizes, this preserves a difference of at most one. We use this partition
+only in the following lemma.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[concentration]\label{lem:concentration}
+Three colors of load at least three each in the chosen coloring cannot
+cover all but at most one vertex.
+\end{lemma}
+\begin{proof}
+Let $A$ consist of these three colors. A vertex colored in $A$ must see every listed
+color outside $A$. Otherwise a move from a load of at least
+three to one of at most one caps all loads or strictly lowers $\E$ while
+preserving one excess. Thus every list is $A$ except possibly on the
+closed neighborhood of the one vertex outside $A$. There are at most
+four exceptions. In each part of the ordinary equitable partition retain
+one representative of each distinct list. Join all representatives in
+different parts. There are at most three representatives of $A$ and four
+others. This complete tripartite graph has chromatic number three
+(all parts are nonempty at these orders) and order at most seven.
+The theorem of Noel, Reed and Wu \cite{ohba} gives a proper coloring from
+the lists. Copy the color of each representative to the vertices it
+represents. A color occurs in at most one part, whose size is at most $m$.
+\end{proof}
+
+When $b=1$, write $p_R=m+1$, $p_F=m$, and call the remaining colors
+\emph{small}. Their total load $s=n-2m-1$ is at most $m-1$. If a small
+$C$ had $p_C\ge m-2$, then $R,F,C$ would cover at least $3m-1$ vertices.
+Each of the three loads is at least $m-2\ge3$, which is where the finite
+base enters the argument.
+Lemma~\ref{lem:concentration} therefore gives
+\begin{equation}\label{eq:small}
+                 p_C\le m-3 \quad(C\notin\{R,F\}).
+\end{equation}
+Moving a unit from $R$ to a small color solves the problem. A transfer
+from $F$ to a small color strictly lowers $\E$ with one excess. In
+particular each heavy vertex (one colored $R$ or $F$) sees every small
+color on its list. For each listed small color $C$, it sends one unit of
+charge divided equally among its $C$-neighbors. A payer is \emph{solo}
+at $z\in V_C$ if $z$ is its unique $C$-neighbor, and \emph{weak} otherwise.
+Let $q$ count the heavy vertices omitting the opposite heavy color.
+Each such vertex pays two units and every other heavy vertex pays one.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[stars with high charge]\label{lem:stars}
+If $h$ counts the vertices receiving more than two units, then $h\ge6+2q$. Each has some small color $C$, list
+$\{R,F,C\}$, and three $F$-neighbors, exactly two solo and one weak.
+No path component in $G[V_R\cup V_F]$ with both ends in $R$ can be
+switched legally in its entirety. This includes a switchable isolated
+$R$-vertex.
+\end{lemma}
+\begin{proof}
+A vertex $z\in V_C$ receiving more than two has three heavy paying
+neighbors, at least two solo. If it has a free small alternative $D$,
+move $z$ to $D$ and a solo neighbor to $C$. This transfers one unit from
+heavy to small. Since all neighbors are heavy, we may therefore take
+$L(z)=\{R,F,C\}$.
+
+If both heavy colors occur on the neighbors, let $a$ be the majority
+color and $d$ the singleton. If both majority neighbors are solo, send
+them to $C$ and put $z$ in $a$. Otherwise the singleton $u$ and one
+majority neighbor $y$ are solo. They are nonadjacent. Indeed, in a
+triangle $uzy$, a payer listing the opposite heavy color would have
+the very same list as $z$. If neither payer lists it, the three lists
+have only $C$ in common. Both alternatives violate
+Lemma~\ref{lem:triangle}. Put $u,y$ in $C$ and $z$ in $d$. Each move
+transfers one unit from $a$ to $C$.
+
+If all three neighbors have the same color $a$ and are solo, put them in
+$C$ and $z$ in $a$. For $a=R$ the loads fit. For $a=F$ the energy change
+is $4(p_C-m+2)<0$ by \eqref{eq:small}. With three $R$-neighbors and
+exactly two solo, put those two in $C$ and $z$ in $F$. The new loads at
+$R,F,C$ are $m-1,m+1,p_C+1$, and the energy change is
+$2(p_C-m+1)<0$. Only the asserted $F$-stars remain. Each receives at
+most $5/2$. Summing charge gives
+\[
+                2m+1+q\le 2s+h/2,\qquad h\ge6+2q .
+\]
+
+Every heavy vertex sees a small color, so the graph on $R,F$ has maximum
+degree at most two. If a whole path with both ends in $R$ could be
+switched, the heavy loads would exchange and the energy minimum would
+persist. Fix a high center. Its weak $F$-neighbor has at least two
+$C$-neighbors, hence heavy degree at most one. It cannot be an internal
+$F$-vertex of that path and keeps $F$. All payments to the center persist
+since the small colors did not change. The classification just proved
+applies to the switched minimum, in which $F$ is now overfull. It
+forbids this high center with an overfull neighbor.
+\end{proof}
+
+One high star by itself suggests a two-step repair. Move its center $z$
+from $C$ to $R$ and its two solo leaves from $F$ to $C$. The heavy loads
+become $m+2,m-2$. In the \emph{new} split graph for $R,C$, the two
+leaves can both return to $F$, and the segment between them is the single
+vertex $z$. Switching this segment takes $z$ back to $C$ and reproduces
+the original coloring exactly. To obtain a strict net transfer we must
+account for the paths before using the star.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[two reserved stars]\label{lem:reservation}
+The energy minimum cannot have $b=1$.
+\end{lemma}
+\begin{proof}
+A solo payer can be solo at at most two high centers, once for each of
+its listed small colors. A given high center consequently shares a solo
+with at most two others. Choose two high centers with disjoint solo
+pairs. All four solos lie in $V_F$. A direct move from $R$ to a small
+color would finish, and a direct move to $F$ would be a switchable
+singleton forbidden by Lemma~\ref{lem:stars}. Construct the good paths
+of Section~\ref{sec:splitting} in the original coloring.
+
+For a good path targeting $F$ with $j\ge1$ distinct flexible sites, the
+gain at $F$ is $1-j\le0$ and each small color gains at most two.
+If $j=0$, the path is a switchable whole $R,F$ path. Thus all good
+paths have small target $K$. At least one original flexible site of
+each path must have $F$ as its only free listed destination outside
+$\{R,K\}$. Otherwise choose small destinations at all sites, and
+\eqref{eq:exchange} caps all loads. Call a site with this unique choice
+\emph{forced}. The property is the same for every path incident with it.
+Every high center has zero $R$-neighbors. Inequality~\eqref{eq:surplus}
+therefore gives
+\begin{equation}\label{eq:protected}
+           g-f\ \ge\ 3(m+1)-n+h\ \ge\ 3+h\ \ge\ 9 .
+\end{equation}
+
+Protect both centers and their four solo neighbors, even if only one star
+will be used. Moving either star puts $R$ at its center and the center's
+old color at its solos. The two centers are independent, as are the four
+solos. Each solo loses its unique original neighbor of its new color.
+This still holds when it is the weak neighbor of the other star. No center
+lies on a path, since it has no $R$-neighbor. No $F$-vertex lies on a
+good path, since its target is small.
+
+For each solo $y$, write $C_y$ for its center's color. Inspect each
+neighbor $v$ other than its center. If $v$ was $R$, discard its good
+path with target $C_y$, if one exists. This costs at most one path,
+because $v$ has only one copy for that target. If $v$ was an original
+flexible site counted in $f$, remove it and all its incident good paths.
+It sees $y$ of color $F$, hence has at most two $R$-neighbors. This
+removal decreases $g-f$ by at most one. Perform each deletion only once.
+There are at most eight incidences to inspect, so \eqref{eq:protected}
+leaves more paths than sites.
+
+Any surviving collection of paths of one target is compatible with either
+star or both. The new $R$ at a center sees only original $F$-vertices,
+none entering $R$. A solo moving to $C_y$ cannot meet an $R$-neighbor
+switching to $C_y$, or a flexible neighbor moving to $C_y$, by the
+respective deletions. Every other small neighbor stays in place or enters
+$R$, and the solo's only original $C_y$-neighbor was its center. These
+checks include edges between the two reserved stars.
+
+Join paths that share an original flexible site. Some component has more
+paths than sites, since every path uses a site. Its paths have the same
+target $K$ and some two are incident at a common site.
+If an incident pair uses at most two forced sites in total, take this
+pair and one star (Figure~\ref{fig:stars}). Their $j$ distinct flexible
+sites satisfy $1\le j\le3$, with at least one forced. Send exactly the
+forced sites to $F$ and the rest to free small destinations. The star
+releases two places at $F$. At $R$ the net change is $1-2=-1$. At $K$
+the path gain is $2-j\le1$, and no flexible site goes to $K$. Any other
+small color gains at most two destinations and at most one further
+occurrence from the star. All loads fit by \eqref{eq:small}.
+
+If no such pair exists, every incident pair uses three distinct sites,
+all forced. A component made up of just two such paths would have three
+sites, so this component contains at least three paths. Take three that
+are connected by shared sites. All their sites are forced and their union
+has size $3\le j\le4$. Use both stars. The changes at $R,F$ are
+$2-3=-1$ and $j-4\le0$. The paths give $3-j\le0$ at $K$. The stars add
+altogether two small occurrences, so the cap holds even if their colors
+coincide.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ site/.style={circle,draw=inkblue,fill=white,minimum size=6mm,inner sep=0pt,font=\small},
+ flex/.style={site,draw=ochre,fill=ochre!9},
+ edge/.style={draw=inkblue,line width=.85pt},lab/.style={font=\small}]
+ \begin{scope}
+  \node[site] (z) at (0,.05) {$C$};
+  \node[site] (s1) at (-1.02,.94) {$F$};
+  \node[site] (s2) at (1.02,.94) {$F$};
+  \node[site] (sw) at (0,-.90) {$F$};
+  \draw[edge] (z)--(s1) (z)--(s2) (z)--(sw);
+  \node[lab,left] at (-1.33,.94) {$C\gets$};
+  \node[lab,right] at (1.33,.94) {$\to C$};
+  \node[lab,right] at (.32,.04) {$\to R$};
+  \node[lab,right] at (.32,-.90) {weak};
+  \node[lab] at (0,1.60) {Reserved star};
+ \end{scope}
+ \begin{scope}[xshift=6.35cm]
+  \node[flex] (p) at (-2.25,.35) {$K$};
+  \node[site] (r) at (-1.12,.35) {$R$};
+  \node[flex] (q) at (0,.35) {$K$};
+  \node[site] (t) at (1.12,.35) {$R$};
+  \node[flex] (v) at (2.25,.35) {$K$};
+  \draw[edge] (p)--(r)--(q)--(t)--(v);
+  \node[lab] at (-2.25,-.33) {$\to D$};
+  \node[lab] at (-1.12,-.33) {$\to K$};
+  \node[lab] at (0,-.33) {$\to F$};
+  \node[lab] at (1.12,-.33) {$\to K$};
+  \node[lab] at (2.25,-.33) {$\to E$};
+  \node[lab] at (0,-.93) {Shared end moves once.};
+  \node[lab] at (0,1.60) {Two original paths with target $K$};
+  \draw[ochre,line width=.65pt] (-2.25,.86)--(-2.25,1.01)--(-.13,1.01)--(-.13,.86);
+  \draw[ochre,line width=.65pt] (.13,.86)--(.13,1.01)--(2.25,1.01)--(2.25,.86);
+ \end{scope}
+\end{tikzpicture}
+\caption{Circles show original colors, and arrows give simultaneous replacements.
+The paths on the right become separate after the middle $K$-vertex is split.
+Here that site is forced to $F$. The outer sites have free small destinations
+$D,E$, which may coincide. Only the edges of the two operations are drawn.}
+\label{fig:stars}
+\end{figure}
+
+
+\section{A second color one below capacity}\label{sec:near}
+Suppose $b=0$. If all other loads are at most $m-2$, Theorem~D with
+$r=1$ finishes. If two other colors have load $m-1$, they and $R$ cover
+at least $3m-1$ vertices, contrary to Lemma~\ref{lem:concentration}.
+Thus there is a unique $F$ with
+\[
+ p_R=m+1,\qquad p_F=m-1,\qquad p_C\le m-2\quad(C\notin\{R,F\}).
+\]
+Call the colors outside $\{R,F\}$ small. No direct move from $R$ is
+possible, since every other color has a vacancy.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[available paths]\label{lem:available}
+Every good path has a small target and two distinct original flexible
+sites, both forced to $F$. There are at least nine good paths.
+Each $R$-vertex occurs on at most one of them over all targets.
+\end{lemma}
+\begin{proof}
+A single path fits unless two distinct sites must both go to $F$,
+as in Lemma~\ref{lem:transfer}. Every $R$-vertex on such a path is
+internal and has two neighbors of its target color. A subcubic vertex
+can have this property for at most one target, in whose split graph it has
+only one copy. Inequality~\eqref{eq:surplus} gives $g\ge f+3$.
+Counting ends gives $2g\le3f$, since each site meets at most three paths.
+Thus $f\ge6$ and $g\ge9$.
+\end{proof}
+
+A single good path reduces $R$ by one and its target by one, but adds two
+to $F$. We seek a simultaneous transfer out of $F$. The fact that each
+$R$-vertex belongs to at most one good path will bound how many paths
+a local transfer can obstruct.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[a center of high charge]\label{lem:nearhigh}
+Every heavy vertex sees every small color it lists. At least one heavy
+vertex omits the opposite heavy color. Under the payment rule of
+Section~\ref{sec:full}, a small vertex receives more than two units.
+\end{lemma}
+\begin{proof}
+A free small color at an $R$-vertex finishes. Suppose an $F$-vertex $y$
+can move to a small color $D$. Discard paths that turn an $R$-neighbor
+of $y$ into $D$. By Lemma~\ref{lem:available} this costs at most three
+paths. Any remaining path uses no $F$-vertex, sends its flexible ends
+to $F$, and introduces its target only at original $R$-vertices. Thus
+it can be operated with $y\to D$. Both heavy loads become $m$, and
+the small loads gain one at $D$ and lose one at the path target.
+
+If all heavy vertices listed the opposite heavy color, each would also
+list and see a small color. The $R,F$ graph would have maximum degree
+at most two. Its class difference is two, so some path component,
+possibly an isolated vertex, has both ends in $R$. The entire component
+can switch, making both loads $m$. Consequently $q\ge1$ heavy vertices
+omit the other heavy color. The heavy vertices send $2m+q$ units to
+$n-2m\le m$ small vertices, giving the claim.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:finishzero}
+The energy minimum cannot have $b=0$.
+\end{lemma}
+\begin{proof}
+Fix a high center $z$ of color $C$. It has three heavy payers, at least
+two solo. We treat four possibilities. All paths below are selected in
+the original coloring.
+
+\smallskip\noindent\emph{A free small alternative at $z$.}
+Let $D$ be such a color, and let $y$ be a solo neighbor.
+Move $z$ to $D$ and $y$ to $C$. If $y$ was $R$, the cap holds. If $y$
+was $F$, then $z$ is flexible for $C$ with an option other than $F$,
+so is on no good path by Lemma~\ref{lem:available}. The same holds for
+the $F$-vertex $y$. Discard paths introducing $D$ at an $R$-neighbor
+of $z$ or $C$ at an $R$-neighbor of $y$. There are at most four such
+paths since $z,y$ are adjacent and neither was $R$. On a remaining path
+new small colors occur only at old $R$-vertices. Both heavy loads
+therefore end at $m$, with a net gain at $D$ and loss at the path target.
+For the remaining cases $L(z)=\{R,F,C\}$ because all its neighbors are
+heavy.
+
+\smallskip\noindent\emph{Neighbors of both heavy colors.}
+Let $a$ be the majority and $d$ the singleton. When both majority
+neighbors are solo, send them to $C$ and put $z$ in $a$. Otherwise the
+singleton $u$ and one majority neighbor $y$ are solo and nonadjacent
+by Lemma~\ref{lem:triangle}, as in Lemma~\ref{lem:stars}. Put $u,y$ in
+$C$ and $z$ in $d$. Both local moves transfer one unit from $a$ to $C$.
+If $a=R$, this suffices. Suppose $a=F$. The center has one $R$-neighbor,
+so it cannot be internal on a good path, and the two $F$-neighbors keep it
+from being a flexible end forced to $F$.
+
+In the first move, $z$ enters $F$ and two $F$-vertices enter $C$.
+The center has only heavy neighbors and cannot meet a flexible site
+newly entering $F$. Exclude paths putting $C$ at an $R$-neighbor of
+either solo, losing at most four. In the second move, $z$ enters $R$,
+$u$ goes from $R$ to $C$, and $y$ goes from $F$ to $C$. Exclude the
+path using $u$, if any, and paths putting $C$ at an $R$-neighbor of $y$,
+losing at most three. An original $R$-vertex cannot neighbor $u$, so no
+path introduces a further $C$ conflict there. The center's sole original
+$R$-neighbor leaves, and none of its neighbors on a remaining path
+enters $R$. In either move operate one surviving path. Its ends enter
+$F$ and its target loses one, giving the cap.
+
+\smallskip\noindent\emph{Three $R$-neighbors.}
+If all are solo, send all three to $C$ and $z$ to $R$.
+The net change is $-2$ at $R$ and $+2$ at $C$. With exactly two solo,
+send them to $C$ and put $z$ in $F$. The heavy loads become $m-1,m$ and
+$C$ gains one.
+
+\smallskip\noindent\emph{Three $F$-neighbors.}
+Choose two solos, give them $C$, and put $z$ in $R$. Exclude the paths
+introducing $C$ at an $R$-neighbor of either solo, at most four.
+The center has zero $R$-neighbors and lies on no path. Its neighbors
+were all $F$, none entering $R$. No $F$-vertex is on a path and all
+flexible sites used will move to $F$. Thus the star is compatible with
+any surviving family of one target. These paths are edges on pairs of
+distinct flexible sites. At least $g-4\ge f-1>f/2$ edges remain, using
+$f\ge6$. Two share a site and hence a target $K$. Their union uses
+$j=2$ or $3$ sites. Operate both paths and the star. The heavy loads are
+$m+1+1-2=m$ and $m-1-2+j\le m$. The target gains $2-j\le0$ from the
+paths and the star adds one to $C$, allowing also $C=K$.
+\end{proof}
+
+\begin{proof}[Proof of the Main Theorem]
+A smallest counterexample has a one-excess coloring by the one-hole
+lemma and $m\ge5$ by the finite base. In an energy minimum among its
+one-excess colorings, \eqref{eq:mass} leaves only $b=1$ and $b=0$.
+Lemmas~\ref{lem:reservation} and~\ref{lem:finishzero} exclude these two cases.
+\end{proof}
+
+\section{Three structural proofs}\label{sec:structural}
+We give proofs for three classes which require no finite census.
+The first two use the following consequence of the cycle-plus-triangles
+theorem of Fleischner and Stiebitz \cite{fs}. Suppose that the vertices
+partition into at most $\lceil n/3\rceil$ blocks of size at most three
+and the edges between blocks form a linear forest, that is, a union of
+paths and isolated vertices. Then $G$ is equitably $3$-choosable.
+
+To see this, pad each block to size three with isolated vertices and
+complete it to a triangle. Take the paths of the forest, including all
+isolated vertices, in cyclic order. At each join insert nine new vertices
+in three new triangles, visiting their triangle indices in the order
+$1,2,3,1,2,3,1,2,3$, visiting each vertex once. This yields a simple
+Hamilton cycle edge-disjoint from the triangle factor, also when one path
+must be closed. Give the extra vertices arbitrary three-lists and apply
+\cite{fs}. Each original block uses distinct colors.
+Vandenbussche and West give graphs consisting
+of a $2$-factor and disjoint triangles with independence number less than
+one third of their order \cite{vw}.
+
+\Needspace{5\baselineskip}
+\begin{clawthm}
+Every claw-free subcubic graph with no $K_4$ component is equitably
+$3$-choosable.
+\end{clawthm}
+\begin{proof}
+A smallest counterexample within this class has no diamond by
+Lemma~\ref{lem:diamond}, whose proof uses only smaller claw-free graphs
+and the two-port extension. Any two intersecting triangles in a subcubic
+graph share an edge, giving a diamond or $K_4$. Thus all triangles are
+disjoint. Every degree-three vertex lies on one of them, since otherwise
+it is the center of an induced claw. Prescribe the triangles as blocks and
+erase their edges. Their vertices now have degree at most one, and the
+others have degree at most two. Any remaining cycle is an entire original
+component disjoint from the triangles. From each such cycle prescribe
+three consecutive vertices as another block. After erasing their internal
+edges only a linear forest remains. Partition the unused vertices into
+triples and at most one smaller block. Further grouping only removes
+interblock edges, so the cycle-plus-triangles argument applies.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{densitythm}
+Every subcubic graph $G$ with $\mad(G)\le5/2$ is equitably $3$-choosable,
+where $\mad(G)=\max_{H\subseteq G,\,|V(H)|>0}2|E(H)|/|V(H)|$ for
+nonempty $G$.
+\end{densitythm}
+\begin{proof}
+Take a smallest counterexample in this hereditary class. Order at most
+six is covered by \cite[Theorem~1.1]{kpw}. An isolated vertex can be
+inserted after deletion since at most two colors there can already be
+full. For a leaf $x$ with neighbor $y$ and a further neighbor $z$ of $y$,
+use the greedy triple $z,y,x$. For an isolated edge delete its endpoints
+and any third vertex. Restore the latter by the one-hole lemma. At most
+one color has now reached $m$, so give the ends distinct colors avoiding
+that one. For adjacent degree-two vertices $x,y$, take the other neighbor
+$z$ of $x$ and again use $z,y,x$. Consequently all vertices have degree
+two or three and no two of degree two are adjacent.
+
+Write $s,a$ for the counts of degree-three and degree-two vertices,
+respectively. On the $s$ branch vertices form a loopless multigraph $J$
+by replacing each degree-two vertex with an edge between its two
+neighbors. Omit all direct branch-to-branch edges of $G$ from $J$, so
+$|E(J)|=a$. A cycle of length $r$ in $J$ lifts to an alternating cycle
+of length $2r$ in $G$, including when $r=2$ is a pair of parallel edges.
+
+We first describe a reducible piece $W$ around a cycle $Z$ of $J$.
+When $3\mid r$, use the whole lifted cycle, tiled by consecutive triples.
+For the other two residues suppose $u\in V(Z)$ has an edge to a branch
+vertex $v\notin V(Z)$, represented in $G$ by a degree-two vertex $d$.
+If $r\equiv1\pmod3$, adjoin $d$ to the lifted cycle and use the triple
+$d,u,x$, with $x$ the next degree-two vertex on the perimeter. Tile the
+remaining $2r-2$ consecutive vertices in triples. If $r\equiv2\pmod3$,
+adjoin $d,v$ and use $u,d,v$. Tile the remaining $2r-1$ consecutive
+vertices. In every case $|W|$ is a multiple of three.
+
+To make the triples rainbow without using any extra room on the boundary,
+suppress the middle vertex in each branch--subdivision--branch triple and
+join its two ends, retaining an existing edge only once. The private
+middle vertex can later take a third color. In each
+subdivision--branch--subdivision triple join its ends to form a triangle.
+Branch endpoints have traded an incidence for at most one new incidence,
+and subdivision endpoints gain at most one. The modified graph with the
+exterior still has maximum degree at most three. Color $G-W$ by
+minimality, at cap $m-|W|/3$. At each remaining vertex of $W$ delete
+the colors used by exterior neighbors. Its residual list has size at
+least its degree in the modified graph on $W$.
+
+This last graph is connected and has a block that is neither a clique
+nor an odd cycle. Indeed, for $r\ge3$ the perimeter survives suppression
+as a simple cycle of length at least $2r-\lfloor r/2\rfloor\ge5$, since each
+suppressed perimeter vertex uses its own pair of branch endpoints.
+A subdivision--branch--subdivision triple shares a perimeter edge with
+its triangle. Such a triple occurs in the alternating tiling for
+$r\equiv0$, is the prescribed triple for $r\equiv1$, and starts the
+remaining interval for $r\equiv2$. The union of this triangle and the
+perimeter is 2-connected with a vertex of degree three. Its block is too
+large for a subcubic clique. For $r=2$ the interval triple adds a chord
+between the two subdivision vertices on the four-cycle. Its two branch
+vertices cannot be adjacent, since $u$ uses its last incidence at $d$.
+The block containing this diamond can be neither an odd cycle nor a
+subcubic clique. Chords and other edges of $G[W]$ do not separate a
+block. The degree-list theorem \cite[Theorem~1.13]{bc} now colors the
+modified piece. Restore the private middle vertices. Every triple is
+rainbow, which proves reducibility with the exterior fixed.
+
+Consider a shortest cycle in any cyclic component of $J$. If there is a
+vertex of the component outside the cycle, an edge leads off it and the
+preceding extension applies. If the cycle spans the component, any
+extra edge produces a shorter cycle, except for a third parallel edge
+on a $2$-cycle. Three parallel edges give an isolated $K_{2,3}$ in $G$.
+For this exception we show that the five vertices can be colored at cap
+two using any prescribed color $t$ at most once. Pair the small shore
+and pair two vertices of the other shore. If a pair has a common color
+other than $t$, use it there and forbid it at the remaining three
+vertices. Distinct representatives for those vertices suffice. If none
+exist, their residual lists are all the same pair. Give a same-shore
+pair among them a member different from $t$ and the last vertex the other
+member. If neither initial pair shares a color other than $t$, the union
+of the original lists on each pair has size at least five. Every set of
+four or five vertices contains an entire pair, so Hall gives five
+distinct representatives. Delete this component and one additional
+vertex, restore the latter by the one-hole lemma at starting cap $m-2$,
+and take $t$ to be the one occurrence added. This restores $K_{2,3}$ at
+cap $m$. A component alone is covered at order five.
+
+It follows that each component of $J$ is a tree or a single cycle.
+Thus $a=e(J)\le s$, with equality only for a union of cycles. On the
+other hand,
+\[
+                   \frac{3s+2a}{s+a}\le\frac52
+                       \quad\Longrightarrow\quad s\le a.
+\]
+Equality holds, and every branch vertex lies on a cycle of $J$.
+Its one direct branch neighbor in $G$ defines a perfect matching on
+the branch vertices. Start a block with each matching pair.
+Assign to each cycle a distinct matching pair incident with it. Hall's
+condition holds because $h$ cycles contain at least $2h$ branch vertices and
+each matching pair covers at most two. In the assigned block put a
+subdivision vertex of its cycle adjacent to a member of the pair.
+Erasing the internal edges now removes the direct matching and breaks
+every lifted cycle. There are $s/2$ prescribed blocks on a graph of order
+$2s$. Add empty blocks up to $\lceil 2s/3\rceil$ and fill the vacancies
+with the remaining subdivision vertices, at most three vertices per block.
+The interblock graph is a linear forest. The cycle-plus-triangles
+argument completes the proof.
+\end{proof}
+
+Dong and Zhang's Theorem~4.5 \cite{dz} assumes $\mad(G)<12/5$ at three
+lists. Theorem~B includes equality at $5/2$. For example, subdivide
+every edge of a $2$-factor of a cubic graph once and retain the complementary
+matching. The resulting graph has average degree $5/2$. In each subgraph
+the degree-three vertices have at most one degree-three neighbor, so
+$2n_3\le2n_2+n_1$ by counting edges to lower-degree vertices, where $n_i$
+counts vertices of degree $i$. This implies average degree at most
+$5/2$ in every subgraph. The complementary subdivision operation also
+has a direct proof.
+
+\Needspace{6\baselineskip}
+\begin{matchingprop}
+Let $M$ be a perfect matching of a simple subcubic graph $J$. Subdividing
+each edge of $M$ once, leaving all other edges intact, gives an equitably
+$3$-choosable graph of maximum average degree at most $8/3$.
+\end{matchingprop}
+\begin{proof}
+On each component of $J$ other than $K_4$, properly color the original
+vertices from their three-lists. A component with a deficient vertex can
+be colored greedily in decreasing distance from it. A cubic component
+other than $K_4$ is degree-choosable by the block argument of the one-hole
+lemma. Each original matching pair now has distinct colors. Give its
+subdivision vertex a third color from its list. The matching triples are
+rainbow. Each $K_4$ component becomes an admissible six-vertex graph,
+colorable at cap two by \cite[Theorem~1.1]{kpw}. Each component order
+is divisible by three after subdivision, so the caps add.
+
+In any induced subgraph on $u$ original vertices and $w$ new ones, the
+original edges number at most $u$, since deleting $M$ leaves maximum
+degree two. There are at most $\min(u,2w)$ further edges. If $2w\le u$
+then $u+2w\le4(u+w)/3$, and if $2w\ge u$ then
+$2u\le4(u+w)/3$. This proves the density bound. For cubic $J$ the
+whole graph attains it.
+\end{proof}
+
+
+\section{Recoloring a union of cliques}\label{sec:reserve}
+For a fixed exterior, the cap couples components even when no edge joins
+them. Each clique may use a color only once, and the total use across
+cliques must respect the global cap. A matching network distinguishes these restrictions. The
+number of cuts that need to be checked depends only on the number of
+other full colors.
+
+\begin{reserve}[clique reserves]
+Let $k\ge3$, $\Delta(G)\le k$, and let $c$ be a one-excess coloring from
+$k$-lists, with overfull color $R$. Fix $c$ outside a set $W$ whose
+induced components $Q$ are cliques. For $v\in W$ let $A(v)$ be its list
+after deletion of the colors on its fixed neighbors. For $D\subseteq U$,
+let $\rho_Q(D)$ be the maximum size of a matching from $V(Q)$ to $D$
+along the lists $A(v)$. Then the fixed coloring can be repaired on $W$
+if and only if
+\begin{equation}\label{eq:cuts}
+ \sum_Q\bigl(\rho_Q(U\setminus T)-|\{v\in Q:c(v)\notin T\}|\bigr)\ge1
+ \quad\text{for every }T=\{R\}\cup J,\ J\subseteq\mathcal B.
+\end{equation}
+Here $\mathcal B$ consists of the $b$ other full colors. If a repair
+exists, some union of at most $2^b$ of the cliques suffices.
+\end{reserve}
+\begin{proof}
+Put $w_a=|W\cap V_a|$. The residual capacity at $a$ is
+$h_a=w_a+m-p_a$. If $w_R=0$ no repair is possible, and the cut
+$T=\{R\}$ fails, as the incumbents already match all vertices outside
+$T$. Otherwise all $h_a$ are nonnegative. Connect the source to each
+$v\in W$, each $v\in Q$ to a node $(Q,a)$ for every $a\in A(v)$, and
+$(Q,a)$ to a global node $a$. Give these arcs unit capacity and give the
+arc from $a$ to the sink capacity $h_a$. An integral flow of value $|W|$
+is precisely a capped extension on the reserve.
+
+Prescribe the set $T$ of global nodes on the source side of a cut. Sink
+arcs cost $h(T)=\sum_{a\in T}h_a$. Within each clique, the remaining
+minimum equals $\rho_Q(U\setminus T)$, by the unit-capacity matching
+network. Arcs to source-side global colors cost nothing and the other
+global nodes act as sinks. Thus all cuts have capacity at least $|W|$
+exactly when $h(T)+\sum_Q\rho_Q(U\setminus T)\ge|W|$ for every $T$.
+The incumbent matching in each clique makes every summand in
+\eqref{eq:cuts} nonnegative. Rearranging the cut inequality shows it is
+automatic if $\sum_{a\in T}(m-p_a)\ge0$. Only $R$ has a negative term,
+of value $-1$, and any small color cancels it. The remaining cuts give
+exactly \eqref{eq:cuts}. Integral max-flow/min-cut proves the equivalence.
+
+For each of the $2^b$ remaining cuts keep one clique of positive gain.
+The cliques left fixed are anticomplete to those kept, so each retained
+clique has the same residual lists and matching gains. The criterion
+still holds on their union.
+\end{proof}
+
+At four lists there are at most four cuts by \eqref{eq:mass}. There is
+also a fixed-boundary extension at the quartic analogue of the two-port
+piece that does not require a prescribed coloring on the piece itself.
+
+\begin{boundary}
+In a graph of maximum degree four, an induced $K_{4,4}$ with one or two
+edges missing can be restored from any proper four-list coloring of its
+exterior, using each color at most twice on the piece.
+\end{boundary}
+\begin{proof}
+Use shores $0,1,2,3$ and $4,5,6,7$. In each row of
+Table~\ref{tab:quartic}, complete the indicated block and its complement
+to four-cliques. These three rows cover all patterns up to symmetry.
+Every exponent is smaller than the original internal degree, hence is
+smaller than the residual list size even with all ports blocked.
+
+\begin{table}[H]
+\centering\small
+\caption{Coefficients for the three quartic boundary patterns. The orientation
+is the increasing vertex order in \eqref{eq:grid}.}\label{tab:quartic}
+\begin{tabular}{lllr}\toprule
+Missing edges & First block & Exponents & Coefficient\\\midrule
+$04$    & $0145$ & $(2,3,2,3,2,3,2,3)$ & $+6$\\
+$04,15$ & $0126$ & $(2,2,3,3,2,2,3,3)$ & $-4$\\
+$04,05$ & $0146$ & $(1,3,2,3,2,2,3,3)$ & $-3$\\\bottomrule
+\end{tabular}
+\end{table}
+
+For a direct integer recurrence, start with weight one at the zero
+vector. For each factor $x_j-x_i$, add the old weight to the vector
+incremented at $j$ and subtract it at the vector incremented at $i$.
+Discard exponents exceeding their targets. The final weights at the
+three targets are as displayed. Equation~\eqref{eq:grid} gives a
+proper coloring with four distinct colors on each block.
+\end{proof}
+
+Three missing independent edges can prevent this extension. Give all
+eight vertices the same four colors and use the fourth on a pendant
+external neighbor of each of the six deficient vertices. At cap two
+every color must occur twice on the piece, but the only vertices still
+able to use the fourth color are adjacent.
+
+For comparison, a quartic family of arbitrary order follows directly
+from Galvin's list edge-coloring theorem \cite{galvin}. Let $B$ be a
+connected simple $4$-regular bipartite graph with $s$ vertices on each
+shore. On $E(B)$ form $G$ by arranging the four edges at each vertex
+of $B$ in a $4$-cycle, with any cyclic orders. Each edge of $B$ acquires
+two distinct neighbors at either end, so $G$ is $4$-regular. It is
+connected because all four edges at a vertex of $B$ are connected in
+their cycle. A triangle would require three edges of $B$ sharing an end,
+where the chosen cycle contains no triangle. A proper list edge-coloring
+of $B$ from the given four-lists restricts to a proper coloring of $G$.
+Each color is a matching of size at most $s=|V(G)|/4$. Such $B$ exist for
+all $s\ge4$, by taking cyclic offsets $0,1,2,3$ between the two shores.
+
+\section{Extent of the finite verification}\label{sec:verification}
+Only the two rows of Table~\ref{tab:base} enter the all-orders proof.
+The archive stores all $384$ coefficient witnesses and the five
+component splits, one record per maximal admissible graph in the base.
+A coefficient record specifies the graph in graph6 notation, the triples,
+the exponent vector and the signed integer coefficient. The checker
+reconstructs the completed graph and checks the partition, degree sum,
+admissibility and maximality. It then computes the coefficient by two
+methods. The first evaluates the grid sum \eqref{eq:grid} on $S_i=\{0,\ldots,d_i\}$, clearing
+denominators. The second multiplies the linear factors directly over the
+integers. A split record specifies the vertex set of the proper component.
+
+For completeness of the census, \texttt{geng} from nauty \cite{nauty}
+generates all graphs in the indicated ranges without a connectivity
+flag. The checker rejects forbidden components and tries every potentially
+admissible edge addition. It independently searches for partitions and
+coefficients on the surviving graphs, double-checks the new witnesses
+and matches the graph classes to the archive. Thus only the graph enumeration
+uses nauty. The reductions, endpoint
+counts, and simultaneous recolorings at unbounded orders are proved
+analytically. The verifier also constructs stars at every order from $12$ to $30$.
+In the fixed examples at orders $15,18,21,24,30$, its enumeration of
+legal first path moves after the star change includes the exact inverse.
+For the two reserved stars it checks $9{,}072$ two-path and $644$
+three-path operations at $b=1$ on explicit colorings. Each operation is
+tested against the original graph, lists and cap. These examples exercise
+the local moves independently of the exhaustive base.
+
+A longer census gives the subcubic assertion through order $19$ and the
+four-list assertion through order $14$ for graphs with $\Delta\le4$ and
+no $K_5$ component. The additional rows are listed in
+Table~\ref{tab:extended}, where the coefficients are checked by exact
+interpolation. At four lists admissible saturation gives total deficit at
+most $\max_s s(5-s)=6$, by the argument of the finite base.
+\begin{table}[H]
+\centering\small
+\caption{Additional finite-order checks. A regular row includes disconnected
+regular graphs. In each row the last two columns count the surviving graphs.}
+\label{tab:extended}
+\begin{tabular}{rrlrrr}\toprule
+$k$ & $n$ & Generation condition & Generated & Splits & Coefficients\\\midrule
+3 & 15 & $\Delta\le3$, $21$--$22$ edges & 75,351 & 114 & 9,010\\
+3 & 18 & $3$-regular & 42,110 & 86 & 41,396\\
+4 & 12 & $\Delta\le4$, $21$--$24$ edges & 1,038,706 & 6 & 15,876\\
+4 & 14 & $4$-regular & 88,193 & 6 & 88,171\\\bottomrule
+\end{tabular}
+\end{table}
+
+At subcubic order $18$, saturate first. Nonadjacent deficient vertices
+give a $K_4-e$ or $K_{3,3}-e$ component, handled by a greedy triple or
+Lemma~\ref{lem:ports} and the smaller orders. In the latter case the
+remainder has order $12$. Otherwise the deficient vertices form a clique.
+A leaf gives a greedy triple or an isolated edge, handled as in Theorem~B.
+A sole isolate contradicts parity of the total deficit. With only
+degree-two deficiencies, their number is positive and even, hence they
+are two adjacent vertices giving a greedy triple. This leaves the regular
+row. Padding gives the intermediate orders, and the one-hole lemma takes
+order $18$ to $19$. At four lists \cite[Theorem~1.1]{kpw} covers orders
+through eight. Padding the order-$12$ row gives orders nine through
+twelve, and the one-hole lemma gives thirteen. At fourteen with a
+deficient vertex $v$, delete $v$ and a neighbor $u$ and color at cap
+three. Restore $u$ against at most three exterior neighbors, then $v$
+with a different color against at most two exterior neighbors. If $v$ is
+isolated, delete any other vertex with it, restore that vertex by the
+one-hole lemma, then avoid its one added color at $v$. The regular row
+handles the rest. These finite bounds impose no order restriction on the
+Main Theorem. The unrestricted four-list case remains outside the present
+results.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, Combinatorial Nullstellensatz search, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}
+\bibitem{alon} N. Alon, Combinatorial Nullstellensatz,
+\emph{Combin. Probab. Comput.} \textbf{8} (1999), nos.~1--2, 7--29.
+\doi{10.1017/S0963548398003411}.
+
+\bibitem{bc} A. Bernshteyn and C.~T. Conley, Equitable colourings of Borel graphs,
+\emph{Forum Math. Pi} \textbf{9} (2021), e12, 1--34.
+\doi{10.1017/fmp.2021.12}.
+
+\bibitem{clw} B.-L. Chen, K.-W. Lih and P.-L. Wu, Equitable coloring and the
+maximum degree, \emph{European J. Combin.} \textbf{15} (1994), no.~5, 443--447.
+\doi{10.1006/eujc.1994.1047}.
+
+\bibitem{dz} A. Dong and X. Zhang, Equitable coloring and equitable choosability
+of graphs with small maximum average degree, \emph{Discuss. Math. Graph Theory}
+\textbf{38} (2018), no.~3, 829--839. \doi{10.7151/dmgt.2049}.
+
+\bibitem{fs} H. Fleischner and M. Stiebitz, A solution to a colouring problem
+of P. Erd\H{o}s, \emph{Discrete Math.} \textbf{101} (1992), nos.~1--3, 39--48.
+\doi{10.1016/0012-365X(92)90588-7}.
+
+\bibitem{galvin} F. Galvin, The list chromatic index of a bipartite multigraph,
+\emph{J. Combin. Theory Ser. B} \textbf{63} (1995), no.~1, 153--158.
+\doi{10.1006/jctb.1995.1011}.
+
+\bibitem{hjo} K. Hogenson, D. Johnston and S. O'Hara,
+Equitable choosability of prism graphs, \emph{Discuss. Math. Graph Theory}
+\textbf{45} (2025), no.~1, 311--330. \doi{10.7151/dmgt.2534}.
+
+\bibitem{kkx} H.~A. Kierstead, A. Kostochka and Z. Xiang,
+Equitable list coloring of sparse graphs, \emph{Discrete Math.}
+\textbf{349} (2026), no.~5, 114981. \doi{10.1016/j.disc.2026.114981}.
+
+\bibitem{kpw} A.~V. Kostochka, M.~J. Pelsmajer and D.~B. West,
+A list analogue of equitable coloring, \emph{J. Graph Theory}
+\textbf{44} (2003), no.~3, 166--177. \doi{10.1002/jgt.10137}.
+
+\bibitem{nauty} B.~D. McKay and A. Piperno, Practical graph isomorphism, II,
+\emph{J. Symbolic Comput.} \textbf{60} (2014), 94--112.
+\doi{10.1016/j.jsc.2013.09.003}.
+
+\bibitem{ohba} J.~A. Noel, B.~A. Reed and H. Wu, A proof of a conjecture
+of Ohba, \emph{J. Graph Theory} \textbf{79} (2015), no.~2, 86--102.
+\doi{10.1002/jgt.21819}.
+
+\bibitem{pelsmajer} M.~J. Pelsmajer, Equitable list-coloring for graphs of
+maximum degree 3, \emph{J. Graph Theory} \textbf{47} (2004), no.~1, 1--8.
+\doi{10.1002/jgt.20011}.
+
+\bibitem{vw} J. Vandenbussche and D.~B. West, Independence number of
+$2$-factor-plus-triangles graphs, \emph{Electron. J. Combin.} \textbf{16}
+(2009), no.~1, Research Paper R27, 14 pp. \doi{10.37236/116}.
+
+\bibitem{wl} W.-F. Wang and K.-W. Lih, Equitable list coloring of graphs,
+\emph{Taiwanese J. Math.} \textbf{8} (2004), no.~4, 747--759.
+\doi{10.11650/twjm/1500407716}.
+
+\bibitem{zw} X. Zhang and J.-L. Wu, On equitable and equitable list colorings
+of series--parallel graphs, \emph{Discrete Math.} \textbf{311} (2011),
+nos.~10--11, 800--803. \doi{10.1016/j.disc.2011.02.001}.
+\end{thebibliography}
+\end{document}
+

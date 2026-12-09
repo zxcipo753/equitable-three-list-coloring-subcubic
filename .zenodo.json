@@ -1,0 +1,38 @@
+{
+  "title": "Equitable three-list coloring of subcubic graphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-09",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Every finite simple subcubic graph with no component isomorphic to the complete graph on four vertices or the complete bipartite graph with two shores of size three admits a proper coloring from arbitrary three-element lists in which each color is used at most the ceiling of one third of the order. The proof combines simultaneous alternating-path and star recolorings with a finite base at orders nine and twelve. The manuscript is accompanied by its source and reproducible integer certificates.</p><p>The corresponding author is Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "keywords": [
+    "equitable list coloring",
+    "subcubic graphs",
+    "alternating paths",
+    "graph polynomial",
+    "05C15"
+  ]
+}
